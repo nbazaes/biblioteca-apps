@@ -283,22 +283,10 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
         </table>
       </div>
 
-      <!-- Install / Sync Snippet -->
-      <div class="mt-8">
-        <p style="font-size: var(--text-caption-md); color: var(--color-mute); margin-bottom: var(--space-sm);">
-          Sincronizar releases y fechas desde github.com/nbazaes:
-        </p>
-        <div class="oc-install-snippet">
-          <code>$ pnpm sync:github</code>
-          <button type="button" id="copy-sync-cmd" class="oc-btn-secondary oc-btn-compact">
-            copiar
-          </button>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Client-side filtering, shortcuts & copy snippet -->
+  <!-- Client-side filtering & shortcuts -->
   <script>
     const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-app-card]'));
     const platformButtons = Array.from(
@@ -416,18 +404,5 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
     });
 
     applyFilters();
-
-    const copyBtn = document.getElementById('copy-sync-cmd');
-    copyBtn?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('pnpm sync:github');
-        copyBtn.textContent = '[copiado]';
-        setTimeout(() => {
-          copyBtn.textContent = 'copiar';
-        }, 1600);
-      } catch {
-        // Clipboard unavailable
-      }
-    });
   </script>
 </BaseLayout>
