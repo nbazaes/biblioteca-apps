@@ -37,46 +37,34 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
     ...asset,
   }))
 );
+
+function getShortFormat(filename: string): string {
+  const lower = filename.toLowerCase();
+  if (lower.endsWith('.apk')) return 'apk';
+  if (lower.endsWith('.deb')) return 'deb';
+  if (lower.endsWith('.rpm')) return 'rpm';
+  if (lower.endsWith('.exe')) return 'exe';
+  if (lower.endsWith('.dmg')) return 'dmg';
+  if (lower.endsWith('.zip')) return 'zip';
+  return 'bin';
+}
 ---
 
 <BaseLayout appCount={allApps.length}>
   <!-- Hero Copy -->
-  <section class="pt-12 sm:pt-16">
+  <section class="pt-10 sm:pt-12">
     <div class="oc-container">
-      <div class="flex flex-wrap items-center gap-3" style="font-size: var(--text-caption-md);">
-        <span class="oc-badge-news">Live</span>
-        <span style="color: var(--color-mute);">
-          Últimos releases:
-          <a href="/apps/allerscan-ai">AllerScan AI v1.0.0</a>,
-          <a href="/apps/family-app">FamilyApp v0.3.4</a> y
-          <a href="https://sastre.bazaes.cl" target="_blank" rel="noopener noreferrer">sastre.bazaes.cl</a>
-        </span>
-      </div>
-
-      <h1 class="mt-6">
-        Biblioteca de aplicaciones de Nicolás Bazaes
-      </h1>
-
-      <p class="mt-4" style="color: var(--color-body); max-width: 68ch;">
-        Catálogo abierto de mis proyectos para web, Android, escritorio y terminal.
-        Código fuente en GitHub y binarios descargables directamente desde GitHub Releases.
+      <h1>Biblioteca de aplicaciones de Nicolás Bazaes</h1>
+      <p class="mt-3" style="color: var(--color-body); max-width: 66ch;">
+        Software abierto para web, Android, escritorio y terminal, con código fuente en GitHub y descargas directas desde Releases.
       </p>
-
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a href="#catalogo" class="oc-btn-primary">
-          Explorar catálogo [{allApps.length}]
-        </a>
-        <a href="#descargas" class="oc-btn-secondary">
-          ↓ Ver descargas directas [{downloadableAssets.length}]
-        </a>
-      </div>
     </div>
   </section>
 
-  <!-- Hero TUI Mockup -->
-  <section class="mt-12">
+  <!-- Functional TUI Quick-Search & Latest Binaries -->
+  <section class="mt-8">
     <div class="oc-container-wide">
-      <div class="oc-hero-tui" role="region" aria-label="Vista previa de catálogo en terminal">
+      <div class="oc-hero-tui" role="region" aria-label="Buscador rápido y últimos binarios">
         <div class="oc-tui-wordmark-wrap">
           <pre class="oc-tui-wordmark" aria-hidden="true">██  ██  █████    ████   ██████   ████   ██████   █████
 ███ ██  ██  ██  ██  ██     ██   ██  ██  ██      ██    
@@ -85,46 +73,42 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
 ██  ██  █████   ██  ██  ██████  ██  ██  ██████  █████ </pre>
         </div>
 
-        <div class="oc-tui-prompt">
-          <div>
-            <span class="oc-tui-accent">nbazaes.app</span>
-            <span class="oc-tui-mute"> | </span>
-            <span>github.com/nbazaes</span>
-            <span class="oc-tui-mute"> · </span>
-            <span class="oc-tui-success">{allApps.length} apps</span>
-            <span class="oc-tui-mute"> · </span>
-            <span class="oc-tui-warning">{downloadableAssets.length} binarios</span>
-          </div>
-          <span class="oc-tui-mute" style="font-size: var(--text-caption-md);">
-            web[{countsByPlatform.web}] android[{countsByPlatform.android}] desktop[{countsByPlatform.desktop}] cli[{countsByPlatform.cli}]
+        <form id="tui-search-form" class="oc-tui-searchbar" role="search">
+          <label for="tui-search" class="oc-tui-prompt-prefix">nbazaes.app $</label>
+          <input
+            id="tui-search"
+            type="search"
+            class="oc-tui-input"
+            placeholder="filtrar apps por nombre, tecnología o plataforma (Enter para ir al tablero)"
+            autocomplete="off"
+          />
+          <span class="num shrink-0 hidden sm:inline" id="tui-match-count" style="font-size: var(--text-caption-md); color: var(--color-on-dark-mute);">
+            {allApps.length}/{allApps.length}
           </span>
-        </div>
+        </form>
 
-        <div class="mt-6 space-y-2" style="font-size: var(--text-caption-md);">
+        <div class="mt-5">
           {releaseApps.map((entry) => {
             const firstAsset = entry.data.release!.assets[0];
             return (
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div class="flex flex-wrap items-baseline gap-2 min-w-0">
-                  <span class="oc-tui-success">[ok]</span>
-                  <a
-                    href={`/apps/${entry.id}`}
-                    style="color: var(--color-on-dark); text-decoration: none; font-weight: 500;"
-                  >
+              <div class="oc-tui-row">
+                <div class="flex flex-wrap items-baseline gap-2.5 min-w-0">
+                  <span style="color: var(--color-on-dark-mute);">[{getShortFormat(firstAsset.name)}]</span>
+                  <a href={`/apps/${entry.id}`} class="oc-tui-link">
                     {entry.data.name}
                   </a>
-                  <span class="oc-tui-accent">{entry.data.release!.tag}</span>
-                  <span class="oc-tui-mute">{firstAsset.target}</span>
+                  <span style="color: var(--color-primary);">{entry.data.release!.tag}</span>
+                  <span class="hidden sm:inline" style="color: var(--color-on-dark-mute);">{firstAsset.target}</span>
                 </div>
                 <div class="flex items-center gap-3 shrink-0">
-                  <span class="oc-tui-mute num">{formatBytes(firstAsset.size)}</span>
+                  <span class="num" style="color: var(--color-on-dark-mute);">{formatBytes(firstAsset.size)}</span>
                   <a
                     href={firstAsset.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style="color: var(--color-on-dark);"
+                    class="oc-tui-link"
                   >
-                    [↓ descargar]
+                    ↓ bajar
                   </a>
                 </div>
               </div>
@@ -133,25 +117,34 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
         </div>
 
         <div class="oc-tui-hints">
-          <span><strong style="color: var(--color-on-dark);">/</strong> buscar   <strong style="color: var(--color-on-dark);">1-4</strong> filtrar plataforma   <strong style="color: var(--color-on-dark);">0</strong> ver todas</span>
-          <span>Los Ángeles, CL · open source &amp; self-hosted</span>
+          <span>
+            <strong style="color: var(--color-on-dark);">/</strong> buscar ·
+            <strong style="color: var(--color-on-dark);">1</strong> web ·
+            <strong style="color: var(--color-on-dark);">2</strong> android ·
+            <strong style="color: var(--color-on-dark);">3</strong> desktop ·
+            <strong style="color: var(--color-on-dark);">4</strong> cli ·
+            <strong style="color: var(--color-on-dark);">0</strong> todas
+          </span>
+          <a href="#catalogo" class="oc-tui-link" style="color: var(--color-primary);">
+            ir al tablero [{allApps.length}] ↓
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Catalog Section -->
+  <!-- Catalog Board Grid -->
   <section id="catalogo" class="oc-section">
     <div class="oc-container">
       <div class="oc-section-label">
-        <h2>[+] Catálogo de aplicaciones</h2>
+        <h2>Catálogo de aplicaciones</h2>
         <span id="results-counter" class="num" style="font-size: var(--text-caption-md); color: var(--color-mute);" aria-live="polite">
           {allApps.length}/{allApps.length}
         </span>
       </div>
 
       <!-- Filter Tabs & Search -->
-      <div class="mt-6">
+      <div class="mt-5">
         <div class="oc-tabs" role="group" aria-label="Filtrar por plataforma">
           <button type="button" class="oc-tab" data-filter-platform="all" aria-pressed="true">
             todas [{allApps.length}]
@@ -170,7 +163,7 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
               id="app-search"
               type="search"
               class="oc-input"
-              placeholder="Buscar por nombre, tecnología o plataforma (pulsa /)..."
+              placeholder="Buscar por nombre, tecnología o plataforma..."
               autocomplete="off"
             />
           </div>
@@ -197,7 +190,7 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
 
       <!-- Empty State -->
       <div id="empty-state" class="py-10 oc-rule-bottom" hidden>
-        <p style="color: var(--color-ink); font-weight: 700;">[-] Sin coincidencias</p>
+        <p style="color: var(--color-ink); font-weight: 700;">Sin coincidencias</p>
         <p class="mt-2" style="color: var(--color-body);">
           Ninguna aplicación coincide con los filtros actuales.
         </p>
@@ -210,18 +203,18 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
     </div>
   </section>
 
-  <!-- Direct Downloads Section (Flat on Cream Canvas) -->
+  <!-- Direct Downloads Section -->
   <section id="descargas" class="oc-section">
     <div class="oc-container">
       <div class="oc-section-label">
-        <h2>[+] Descargas directas (GitHub Releases)</h2>
+        <h2>Descargas directas (GitHub Releases)</h2>
         <span style="font-size: var(--text-caption-md); color: var(--color-mute);">
           {downloadableAssets.length} paquetes
         </span>
       </div>
 
       <p class="mt-4" style="color: var(--color-body);">
-        APKs de Android, instaladores nativos de escritorio y modelos ONNX alojados directamente en GitHub Releases.
+        APKs de Android, instaladores nativos de escritorio y modelos ONNX servidos directamente desde GitHub Releases.
       </p>
 
       <div class="oc-table-wrap mt-6">
@@ -229,11 +222,11 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
           <thead>
             <tr>
               <th>Aplicación</th>
-              <th>Tag</th>
+              <th>Versión</th>
               <th>Paquete</th>
               <th>Fecha</th>
               <th>Peso</th>
-              <th>Acción</th>
+              <th>Enlace</th>
             </tr>
           </thead>
           <tbody>
@@ -247,13 +240,13 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
                       monogram={item.appMonogram}
                       size="sm"
                     />
-                    <a href={`/apps/${item.appId}`} style="font-weight: 500; text-decoration: none;">
+                    <a href={`/apps/${item.appId}`} class="oc-app-title-link" style="font-weight: 500;">
                       {item.appName}
                     </a>
                   </div>
                 </td>
                 <td class="num">
-                  <a href={item.releaseUrl} target="_blank" rel="noopener noreferrer" style="color: var(--color-mute);">
+                  <a href={item.releaseUrl} target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">
                     {item.tag}
                   </a>
                 </td>
@@ -282,11 +275,10 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
           </tbody>
         </table>
       </div>
-
     </div>
   </section>
 
-  <!-- Client-side filtering & shortcuts -->
+  <!-- Client-side filtering, TUI sync & keyboard shortcuts -->
   <script>
     const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-app-card]'));
     const platformButtons = Array.from(
@@ -295,6 +287,9 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
     const releasesToggle = document.getElementById('filter-releases-only') as HTMLButtonElement | null;
     const releaseCheckEl = releasesToggle?.querySelector('[data-release-check]');
     const searchInput = document.getElementById('app-search') as HTMLInputElement | null;
+    const tuiSearchInput = document.getElementById('tui-search') as HTMLInputElement | null;
+    const tuiSearchForm = document.getElementById('tui-search-form') as HTMLFormElement | null;
+    const tuiMatchCount = document.getElementById('tui-match-count');
     const counterEl = document.getElementById('results-counter');
     const emptyStateEl = document.getElementById('empty-state');
     const resetBtn = document.getElementById('reset-filters');
@@ -314,7 +309,11 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
 
     const validPlatforms = new Set(['all', 'web', 'android', 'desktop', 'cli']);
     if (!validPlatforms.has(activePlatform)) activePlatform = 'all';
-    if (searchInput && query) searchInput.value = query;
+
+    function syncInputs(source?: HTMLInputElement | null) {
+      if (searchInput && source !== searchInput) searchInput.value = query;
+      if (tuiSearchInput && source !== tuiSearchInput) tuiSearchInput.value = query;
+    }
 
     function syncUrl() {
       const next = new URLSearchParams();
@@ -357,6 +356,9 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
       if (counterEl) {
         counterEl.textContent = `${visibleCount}/${cards.length}`;
       }
+      if (tuiMatchCount) {
+        tuiMatchCount.textContent = `${visibleCount}/${cards.length}`;
+      }
       if (emptyStateEl) {
         emptyStateEl.hidden = visibleCount > 0;
       }
@@ -377,15 +379,29 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
     });
 
     searchInput?.addEventListener('input', (event) => {
-      query = (event.currentTarget as HTMLInputElement).value;
+      const target = event.currentTarget as HTMLInputElement;
+      query = target.value;
+      syncInputs(target);
       applyFilters();
+    });
+
+    tuiSearchInput?.addEventListener('input', (event) => {
+      const target = event.currentTarget as HTMLInputElement;
+      query = target.value;
+      syncInputs(target);
+      applyFilters();
+    });
+
+    tuiSearchForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
     });
 
     resetBtn?.addEventListener('click', () => {
       activePlatform = 'all';
       onlyReleases = false;
       query = '';
-      if (searchInput) searchInput.value = '';
+      syncInputs();
       applyFilters();
     });
 
@@ -396,13 +412,14 @@ const downloadableAssets = releaseApps.flatMap((entry) =>
 
       if (event.key === '/') {
         event.preventDefault();
-        searchInput?.focus();
+        tuiSearchInput?.focus();
       } else if (platformShortcutMap[event.key]) {
         activePlatform = platformShortcutMap[event.key];
         applyFilters();
       }
     });
 
+    syncInputs();
     applyFilters();
   </script>
 </BaseLayout>

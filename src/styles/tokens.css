@@ -1,46 +1,42 @@
 :root {
   color-scheme: dark;
 
-  /* Dark Purple OpenCode Palette — nbazaes.app */
+  /* Dark Purple Palette — nbazaes.app */
   --color-primary: #b98aff;
-  --color-on-primary: #110e17;
-  --color-ink: #f7f4fc;
+  --color-primary-hover: #c9a4ff;
+  --color-on-primary: #100d16;
+  --color-ink: #f5f2fa;
   --color-ink-deep: #9f67f6;
-  --color-charcoal: #2e2642;
-  --color-body: #cdc6dc;
-  --color-mute: #9a8fb3;
-  --color-stone: #766b91;
-  --color-ash: #5a5073;
-  --color-canvas: #110e17;
-  --color-surface-soft: #181422;
-  --color-surface-card: #1e192b;
-  --color-surface-elevated: #29223a;
-  --color-surface-dark: #191424;
-  --color-surface-dark-elevated: #261f38;
-  --color-hairline: rgba(214, 196, 255, 0.14);
-  --color-hairline-strong: rgba(214, 196, 255, 0.34);
-  --color-on-dark: #f7f4fc;
-  --color-on-dark-mute: #9a8fb3;
+  --color-charcoal: #2a223b;
+  --color-body: #c8c1d8;
+  --color-mute: #9489ae;
+  --color-stone: #73688d;
+  --color-ash: #564d6e;
 
-  /* Semantic (in-TUI syntax highlight ramp) */
+  --color-canvas: #100d16;
+  --color-surface-soft: #161220;
+  --color-surface-card: #1a1526;
+  --color-surface-hover: #211b30;
+  --color-surface-elevated: #262038;
+  --color-surface-dark: #15111f;
+  --color-surface-dark-elevated: #211b30;
+
+  --color-hairline: rgba(218, 204, 255, 0.13);
+  --color-hairline-strong: rgba(218, 204, 255, 0.30);
+  --color-on-dark: #f5f2fa;
+  --color-on-dark-mute: #9489ae;
+
+  /* Controlled accent (no rainbow clash) */
   --color-accent: #c084fc;
-  --color-accent-hover: #a855f7;
-  --color-accent-active: #9333ea;
-  --color-warning: #fbbf24;
-  --color-warning-hover: #d97706;
-  --color-warning-active: #b45309;
-  --color-danger: #f87171;
-  --color-danger-hover: #ef4444;
-  --color-danger-active: #dc2626;
-  --color-success: #4ade80;
+  --color-accent-subtle: rgba(185, 138, 255, 0.12);
 
   /* Typography — 100% monospaced */
   --font-mono: "Berkeley Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --text-display-xl: 38px;
+  --text-display-xl: 36px;
   --text-heading-md: 16px;
-  --text-body-md: 16px;
-  --text-button-md: 16px;
-  --text-caption-md: 14px;
+  --text-body-md: 15px;
+  --text-button-md: 14px;
+  --text-caption-md: 13px;
 
   /* Radii */
   --rounded-none: 0px;
@@ -55,7 +51,7 @@
   --space-lg: 16px;
   --space-xl: 24px;
   --space-xxl: 32px;
-  --space-section: 96px;
+  --space-section: 80px;
 
   /* Layout */
   --container: 1080px;
@@ -65,14 +61,14 @@
 
 @media (max-width: 850px) {
   :root {
-    --space-section: 64px;
+    --space-section: 56px;
   }
 }
 
 @media (max-width: 640px) {
   :root {
-    --text-display-xl: 28px;
-    --space-section: 48px;
+    --text-display-xl: 26px;
+    --space-section: 44px;
     --gutter: 16px;
   }
 }

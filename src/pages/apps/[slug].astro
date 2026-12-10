@@ -31,7 +31,7 @@ const primary = getPrimaryAction(data);
 ---
 
 <BaseLayout
-  title={`${data.name} — nbazaes.app`}
+  title={`${data.name} | nbazaes.app`}
   description={data.tagline}
   appCount={totalCount}
 >
@@ -52,7 +52,7 @@ const primary = getPrimaryAction(data);
               <span>[{PLATFORM_LABELS[data.platform].toLowerCase()}]</span>
               <span>[{STATUS_LABELS[data.status].toLowerCase()}]</span>
               {data.release?.tag && (
-                <span class="oc-badge-news">{data.release.tag}</span>
+                <span class="oc-tag-version num">{data.release.tag}</span>
               )}
             </div>
 
@@ -102,7 +102,7 @@ const primary = getPrimaryAction(data);
       <!-- Description -->
       <section class="oc-section">
         <div class="oc-section-label">
-          <h2>[+] Qué resuelve</h2>
+          <h2>Qué resuelve</h2>
         </div>
         <p class="mt-4" style="color: var(--color-body); max-width: 72ch;">
           {data.description}
@@ -112,12 +112,12 @@ const primary = getPrimaryAction(data);
       <!-- Highlights -->
       <section class="oc-section">
         <div class="oc-section-label">
-          <h2>[+] Capacidades clave</h2>
+          <h2>Capacidades clave</h2>
         </div>
         <ul class="mt-4 list-none p-0 m-0">
           {data.highlights.map((item) => (
             <li class="oc-list-row">
-              <span class="oc-marker">[+]</span>
+              <span class="oc-marker">-</span>
               <span>{item}</span>
             </li>
           ))}
@@ -128,7 +128,7 @@ const primary = getPrimaryAction(data);
       {data.release && data.release.assets.length > 0 && (
         <section class="oc-section">
           <div class="oc-section-label">
-            <h2>[+] Descargas directas ({data.release.tag})</h2>
+            <h2>Descargas directas ({data.release.tag})</h2>
             <span class="num" style="font-size: var(--text-caption-md); color: var(--color-mute);">
               {formatDate(data.release.publishedAt)}
             </span>
@@ -172,7 +172,7 @@ const primary = getPrimaryAction(data);
       {data.installNotes && (
         <section class="oc-section">
           <div class="oc-section-label">
-            <h2>[+] Instalación y uso</h2>
+            <h2>Instalación y uso</h2>
           </div>
           <div class="oc-install-snippet mt-4">
             <span>{data.installNotes}</span>
@@ -183,7 +183,7 @@ const primary = getPrimaryAction(data);
       <!-- Tech Specs -->
       <section class="oc-section">
         <div class="oc-section-label">
-          <h2>[+] Ficha técnica</h2>
+          <h2>Ficha técnica</h2>
         </div>
 
         <dl class="mt-4">

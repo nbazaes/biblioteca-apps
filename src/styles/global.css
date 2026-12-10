@@ -64,7 +64,7 @@
   font-size: 6px;
   line-height: 1;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--color-primary);
   white-space: pre;
   user-select: none;
 }
@@ -76,15 +76,19 @@
 }
 
 .oc-nav-link {
-  font-size: var(--text-body-md);
+  font-size: var(--text-button-md);
   font-weight: 500;
   line-height: 1.5;
-  color: var(--color-ink);
+  color: var(--color-body);
   text-decoration: none;
 }
 
+.oc-nav-link:hover {
+  color: var(--color-ink);
+}
+
 .oc-nav-link:active {
-  color: var(--color-ink-deep);
+  color: var(--color-primary);
 }
 
 .oc-nav-meta {
@@ -102,13 +106,18 @@
   color: var(--color-on-primary);
   border: var(--space-xxs) solid var(--color-primary);
   border-radius: var(--rounded-sm);
-  padding: var(--space-xs) 20px;
-  min-height: 36px;
+  padding: var(--space-xs) 18px;
+  min-height: 38px;
   font-size: var(--text-button-md);
-  font-weight: 500;
-  line-height: 2;
+  font-weight: 700;
+  line-height: 1.6;
   text-decoration: none;
   cursor: pointer;
+}
+
+.oc-btn-primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 .oc-btn-primary:active {
@@ -132,13 +141,18 @@
   color: var(--color-ink);
   border: var(--space-xxs) solid var(--color-hairline-strong);
   border-radius: var(--rounded-sm);
-  padding: var(--space-xs) 20px;
-  min-height: 36px;
+  padding: var(--space-xs) 18px;
+  min-height: 38px;
   font-size: var(--text-button-md);
   font-weight: 500;
-  line-height: 2;
+  line-height: 1.6;
   text-decoration: none;
   cursor: pointer;
+}
+
+.oc-btn-secondary:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary);
 }
 
 .oc-btn-secondary:active {
@@ -156,7 +170,7 @@
   padding: 2px var(--space-md);
   min-height: 34px;
   font-size: var(--text-caption-md);
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 /* ── Tabs (Platform strip) ────────────────────────────────────────────── */
@@ -186,24 +200,16 @@
   cursor: pointer;
 }
 
+.oc-tab:hover {
+  color: var(--color-ink);
+}
+
 .oc-tab[aria-pressed="true"] {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
 }
 
-/* ── Badges & Labels ──────────────────────────────────────────────────── */
-.oc-badge-news {
-  display: inline-flex;
-  align-items: center;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  border-radius: var(--rounded-sm);
-  padding: 2px var(--space-sm);
-  font-size: var(--text-caption-md);
-  font-weight: 700;
-  line-height: 1.5;
-}
-
+/* ── Section Labels & Tags ────────────────────────────────────────────── */
 .oc-section-label {
   display: flex;
   align-items: baseline;
@@ -213,13 +219,25 @@
   border-bottom: var(--space-xxs) solid var(--color-hairline);
 }
 
+.oc-tag-version {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-accent-subtle);
+  color: var(--color-primary);
+  border-radius: var(--rounded-sm);
+  padding: 1px 7px;
+  font-size: var(--text-caption-md);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .oc-marker {
   color: var(--color-mute);
   user-select: none;
   flex-shrink: 0;
 }
 
-/* ── Inputs & Install Snippet ─────────────────────────────────────────── */
+/* ── Inputs & Code Blocks ─────────────────────────────────────────────── */
 .oc-input {
   width: 100%;
   height: 40px;
@@ -235,6 +253,10 @@
 
 .oc-input::placeholder {
   color: var(--color-stone);
+}
+
+.oc-input:hover {
+  border-color: var(--color-hairline-strong);
 }
 
 .oc-input:focus {
@@ -255,35 +277,35 @@
   justify-content: space-between;
   gap: var(--space-md);
   background: var(--color-surface-card);
-  color: var(--color-ink);
+  color: var(--color-body);
   border: var(--space-xxs) solid var(--color-hairline);
   border-radius: var(--rounded-sm);
   padding: var(--space-md) var(--space-lg);
   font-size: var(--text-body-md);
-  line-height: 1.5;
+  line-height: 1.6;
   overflow-x: auto;
 }
 
-/* ── Hero TUI Mockup ──────────────────────────────────────────────────── */
+/* ── Functional Hero TUI Panel ────────────────────────────────────────── */
 .oc-hero-tui {
   background: var(--color-surface-dark);
   color: var(--color-on-dark);
   border: var(--space-xxs) solid var(--color-hairline);
   border-radius: var(--rounded-none);
-  padding: 56px var(--space-xxl) var(--space-xxl);
+  padding: 40px var(--space-xxl) var(--space-xl);
 }
 
 .oc-tui-wordmark-wrap {
   display: flex;
   justify-content: center;
   overflow-x: auto;
-  margin-bottom: var(--space-xxl);
+  margin-bottom: var(--space-xl);
 }
 
 .oc-tui-wordmark {
   display: inline-block;
   text-align: left;
-  font-size: clamp(7px, 1.35vw, 13px);
+  font-size: clamp(7px, 1.3vw, 12px);
   line-height: 1.08;
   font-weight: 700;
   color: var(--color-on-dark);
@@ -291,39 +313,74 @@
   user-select: none;
 }
 
-.oc-tui-prompt {
+.oc-tui-searchbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
   background: var(--color-surface-dark-elevated);
-  color: var(--color-on-dark);
+  border: var(--space-xxs) solid var(--color-hairline-strong);
   border-radius: var(--rounded-sm);
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 44px;
+}
+
+.oc-tui-searchbar:focus-within {
+  border-color: var(--color-primary);
+}
+
+.oc-tui-prompt-prefix {
+  color: var(--color-primary);
+  font-weight: 700;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.oc-tui-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--color-on-dark);
   font-size: var(--text-body-md);
   line-height: 1.5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  border-left: 2px solid var(--color-accent);
+  padding: 4px 0;
 }
 
-.oc-tui-accent {
-  color: var(--color-accent);
-}
-
-.oc-tui-success {
-  color: var(--color-success);
-}
-
-.oc-tui-warning {
-  color: var(--color-warning);
-}
-
-.oc-tui-mute {
+.oc-tui-input::placeholder {
   color: var(--color-on-dark-mute);
 }
 
+.oc-tui-input:focus {
+  outline: none;
+}
+
+.oc-tui-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 6px 0;
+  border-bottom: var(--space-xxs) solid var(--color-hairline);
+  font-size: var(--text-caption-md);
+}
+
+.oc-tui-row:last-child {
+  border-bottom: 0;
+}
+
+.oc-tui-link {
+  color: var(--color-on-dark);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.oc-tui-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
 .oc-tui-hints {
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
   padding-top: var(--space-md);
   border-top: var(--space-xxs) solid var(--color-charcoal);
   display: flex;
@@ -345,16 +402,34 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
   padding: var(--space-xl);
   background: var(--color-surface-card);
   border: var(--space-xxs) solid var(--color-hairline);
   border-radius: var(--rounded-none);
-  min-height: 260px;
+  min-height: 248px;
+}
+
+.oc-app-tile:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-hairline-strong);
 }
 
 .oc-app-tile:focus-within {
   border-color: var(--color-primary);
+}
+
+.oc-app-tile--featured {
+  border-color: var(--color-hairline-strong);
+}
+
+.oc-app-title-link {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.oc-app-title-link:hover {
+  color: var(--color-primary);
 }
 
 .oc-app-icon {
@@ -430,6 +505,10 @@
   vertical-align: middle;
 }
 
+.oc-table tbody tr:hover td {
+  color: var(--color-ink);
+}
+
 /* ── Footer (5-up horizontal hairline grid) ───────────────────────────── */
 .oc-footer {
   margin-top: var(--space-section);
@@ -463,8 +542,13 @@
   border-right: 0;
 }
 
-.oc-footer-cell:active {
+.oc-footer-cell:hover {
   color: var(--color-ink);
+  background: var(--color-surface-soft);
+}
+
+.oc-footer-cell:active {
+  color: var(--color-primary);
 }
 
 .oc-footer-bottom {
@@ -500,7 +584,7 @@
 
 @media (max-width: 640px) {
   .oc-hero-tui {
-    padding: var(--space-xxl) var(--space-lg) var(--space-xl);
+    padding: var(--space-xl) var(--space-lg);
   }
   .oc-app-tile {
     padding: var(--space-lg);
