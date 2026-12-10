@@ -1,0 +1,42 @@
+{
+  "name": "Asistente de Cocina",
+  "icon": "/icons/asistente-cocina.png",
+  "tagline": "Despensa inteligente, escalado de recetas y asistente culinario con IA local u online.",
+  "description": "App móvil en React Native y Expo que registra lo que tienes en casa, calcula qué recetas puedes preparar según coincidencia de ingredientes, importa recetas desde URLs y conversa con 8 proveedores de IA.",
+  "platform": "android",
+  "platforms": ["android"],
+  "category": "Hogar",
+  "status": "alpha",
+  "featured": true,
+  "repo": "nbazaes/asistente-cocina",
+  "repoUrl": "https://github.com/nbazaes/asistente-cocina",
+  "stack": [
+    "Expo SDK 56",
+    "React Native",
+    "TypeScript",
+    "SQLite",
+    "Drizzle ORM",
+    "Zustand"
+  ],
+  "highlights": [
+    "Despensa virtual que ordena tus recetas por porcentaje de coincidencia con lo que ya tienes.",
+    "Importación automática desde cualquier enlace web usando datos estructurados schema.org Recipe.",
+    "Escalado inteligente por número de comensales y base de datos SQLite 100% local."
+  ],
+  "installNotes": "Instala el APK desde el release y configura opcionalmente una API key de OpenAI, Gemini, DeepSeek, Groq, OpenRouter, Mistral, Together o xAI.",
+  "updatedAt": "2026-09-30T17:39:50Z",
+  "release": {
+    "tag": "v1.4.1-alpha",
+    "name": "asistente-cocina v1.4.1-alpha",
+    "publishedAt": "2026-09-26T18:20:29Z",
+    "url": "https://github.com/nbazaes/asistente-cocina/releases/tag/v1.4.1-alpha",
+    "assets": [
+      {
+        "name": "asistente-cocina-1.4.1-alpha.apk",
+        "url": "https://github.com/nbazaes/asistente-cocina/releases/download/v1.4.1-alpha/asistente-cocina-1.4.1-alpha.apk",
+        "size": 105293362,
+        "target": "Android (.apk)"
+      }
+    ]
+  }
+}

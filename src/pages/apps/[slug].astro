@@ -1,0 +1,228 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppLogo from '../../components/AppLogo.astro';
+import {
+  formatBytes,
+  formatDate,
+  getPrimaryAction,
+  PLATFORM_LABELS,
+  STATUS_LABELS,
+  TARGET_LABELS,
+  type AppEntry,
+} from '../../lib/apps';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, totalCount: apps.length },
+  }));
+}
+
+interface Props {
+  entry: AppEntry;
+  totalCount: number;
+}
+
+const { entry, totalCount } = Astro.props;
+const { data } = entry;
+const primary = getPrimaryAction(data);
+---
+
+<BaseLayout
+  title={`${data.name} — nbazaes.app`}
+  description={data.tagline}
+  appCount={totalCount}
+>
+  <article class="pt-10 pb-8">
+    <div class="oc-container">
+      <nav aria-label="Ruta de navegación" style="font-size: var(--text-caption-md); color: var(--color-mute);">
+        <a href="/#catalogo" style="color: var(--color-mute);">← /catalogo</a>
+        <span> / {entry.id}</span>
+      </nav>
+
+      <!-- Header -->
+      <header class="mt-8 pb-8 oc-rule-bottom">
+        <div class="flex items-start gap-4">
+          <AppLogo name={data.name} icon={data.icon} monogram={data.monogram} size="lg" />
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2" style="font-size: var(--text-caption-md); color: var(--color-mute);">
+              <span>[{PLATFORM_LABELS[data.platform].toLowerCase()}]</span>
+              <span>[{STATUS_LABELS[data.status].toLowerCase()}]</span>
+              {data.release?.tag && (
+                <span class="oc-badge-news">{data.release.tag}</span>
+              )}
+            </div>
+
+            <h1 class="mt-2">{data.name}</h1>
+          </div>
+        </div>
+
+        <p class="mt-4" style="color: var(--color-body); max-width: 68ch;">
+          {data.tagline}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={primary.href}
+            target={primary.external ? '_blank' : undefined}
+            rel={primary.external ? 'noopener noreferrer' : undefined}
+            class="oc-btn-primary"
+          >
+            {primary.kind === 'download' ? '↓ ' : primary.kind === 'live' ? '↗ ' : ''}
+            {primary.label}
+          </a>
+
+          {primary.kind !== 'repo' && (
+            <a
+              href={data.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="oc-btn-secondary"
+            >
+              Ver repositorio
+            </a>
+          )}
+
+          {data.release?.url && (
+            <a
+              href={data.release.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="oc-btn-secondary"
+            >
+              Notas del release
+            </a>
+          )}
+        </div>
+      </header>
+
+      <!-- Description -->
+      <section class="oc-section">
+        <div class="oc-section-label">
+          <h2>[+] Qué resuelve</h2>
+        </div>
+        <p class="mt-4" style="color: var(--color-body); max-width: 72ch;">
+          {data.description}
+        </p>
+      </section>
+
+      <!-- Highlights -->
+      <section class="oc-section">
+        <div class="oc-section-label">
+          <h2>[+] Capacidades clave</h2>
+        </div>
+        <ul class="mt-4 list-none p-0 m-0">
+          {data.highlights.map((item) => (
+            <li class="oc-list-row">
+              <span class="oc-marker">[+]</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Direct Downloads -->
+      {data.release && data.release.assets.length > 0 && (
+        <section class="oc-section">
+          <div class="oc-section-label">
+            <h2>[+] Descargas directas ({data.release.tag})</h2>
+            <span class="num" style="font-size: var(--text-caption-md); color: var(--color-mute);">
+              {formatDate(data.release.publishedAt)}
+            </span>
+          </div>
+
+          <div class="oc-table-wrap mt-4">
+            <table class="oc-table">
+              <thead>
+                <tr>
+                  <th>Sistema / Paquete</th>
+                  <th>Archivo</th>
+                  <th>Peso</th>
+                  <th>Enlace</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.release.assets.map((asset) => (
+                  <tr>
+                    <td style="color: var(--color-ink); font-weight: 500;">{asset.target}</td>
+                    <td style="color: var(--color-mute);">{asset.name}</td>
+                    <td class="num" style="white-space: nowrap;">{formatBytes(asset.size)}</td>
+                    <td>
+                      <a
+                        href={asset.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="oc-btn-primary oc-btn-compact"
+                      >
+                        ↓ Descargar
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <!-- Install Notes -->
+      {data.installNotes && (
+        <section class="oc-section">
+          <div class="oc-section-label">
+            <h2>[+] Instalación y uso</h2>
+          </div>
+          <div class="oc-install-snippet mt-4">
+            <span>{data.installNotes}</span>
+          </div>
+        </section>
+      )}
+
+      <!-- Tech Specs -->
+      <section class="oc-section">
+        <div class="oc-section-label">
+          <h2>[+] Ficha técnica</h2>
+        </div>
+
+        <dl class="mt-4">
+          <div class="oc-list-row oc-rule-bottom justify-between flex-wrap">
+            <dt style="color: var(--color-mute);">Repositorio</dt>
+            <dd>
+              <a href={data.repoUrl} target="_blank" rel="noopener noreferrer">{data.repo}</a>
+            </dd>
+          </div>
+          <div class="oc-list-row oc-rule-bottom justify-between flex-wrap">
+            <dt style="color: var(--color-mute);">Plataformas</dt>
+            <dd style="color: var(--color-ink);">
+              {data.platforms.map((p) => TARGET_LABELS[p] || p).join(' / ')}
+            </dd>
+          </div>
+          <div class="oc-list-row oc-rule-bottom justify-between flex-wrap">
+            <dt style="color: var(--color-mute);">Categoría</dt>
+            <dd style="color: var(--color-ink);">{data.category}</dd>
+          </div>
+          <div class="oc-list-row oc-rule-bottom justify-between flex-wrap">
+            <dt style="color: var(--color-mute);">Estado</dt>
+            <dd style="color: var(--color-ink);">{STATUS_LABELS[data.status]}</dd>
+          </div>
+          {data.license && (
+            <div class="oc-list-row oc-rule-bottom justify-between flex-wrap">
+              <dt style="color: var(--color-mute);">Licencia</dt>
+              <dd style="color: var(--color-ink);">{data.license}</dd>
+            </div>
+          )}
+          <div class="oc-list-row oc-rule-bottom justify-between flex-wrap">
+            <dt style="color: var(--color-mute);">Último push</dt>
+            <dd class="num" style="color: var(--color-ink);">{formatDate(data.updatedAt)}</dd>
+          </div>
+          <div class="oc-list-row oc-rule-bottom justify-between flex-wrap">
+            <dt style="color: var(--color-mute);">Stack</dt>
+            <dd style="color: var(--color-ink);">{data.stack.join(' / ')}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

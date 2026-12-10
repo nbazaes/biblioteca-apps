@@ -1,0 +1,433 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from '../components/AppCard.astro';
+import AppLogo from '../components/AppLogo.astro';
+import {
+  formatBytes,
+  formatDate,
+  PLATFORM_LABELS,
+  sortApps,
+  type PlatformKey,
+} from '../lib/apps';
+
+const allApps = sortApps(await getCollection('apps'));
+const platformOrder: PlatformKey[] = ['web', 'android', 'desktop', 'cli'];
+
+const countsByPlatform = platformOrder.reduce(
+  (acc, key) => {
+    acc[key] = allApps.filter((item) => item.data.platform === key).length;
+    return acc;
+  },
+  {} as Record<PlatformKey, number>
+);
+
+const releaseApps = allApps.filter((item) => item.data.release && item.data.release.assets.length > 0);
+
+const downloadableAssets = releaseApps.flatMap((entry) =>
+  (entry.data.release?.assets ?? []).map((asset) => ({
+    appId: entry.id,
+    appName: entry.data.name,
+    appIcon: entry.data.icon,
+    appMonogram: entry.data.monogram,
+    platform: entry.data.platform,
+    tag: entry.data.release!.tag,
+    publishedAt: entry.data.release!.publishedAt,
+    releaseUrl: entry.data.release!.url,
+    ...asset,
+  }))
+);
+---
+
+<BaseLayout appCount={allApps.length}>
+  <!-- Hero Copy -->
+  <section class="pt-12 sm:pt-16">
+    <div class="oc-container">
+      <div class="flex flex-wrap items-center gap-3" style="font-size: var(--text-caption-md);">
+        <span class="oc-badge-news">Live</span>
+        <span style="color: var(--color-mute);">
+          Últimos releases:
+          <a href="/apps/allerscan-ai">AllerScan AI v1.0.0</a>,
+          <a href="/apps/family-app">FamilyApp v0.3.4</a> y
+          <a href="https://sastre.bazaes.cl" target="_blank" rel="noopener noreferrer">sastre.bazaes.cl</a>
+        </span>
+      </div>
+
+      <h1 class="mt-6">
+        Biblioteca de aplicaciones de Nicolás Bazaes
+      </h1>
+
+      <p class="mt-4" style="color: var(--color-body); max-width: 68ch;">
+        Catálogo abierto de mis proyectos para web, Android, escritorio y terminal.
+        Código fuente en GitHub y binarios descargables directamente desde GitHub Releases.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="#catalogo" class="oc-btn-primary">
+          Explorar catálogo [{allApps.length}]
+        </a>
+        <a href="#descargas" class="oc-btn-secondary">
+          ↓ Ver descargas directas [{downloadableAssets.length}]
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero TUI Mockup -->
+  <section class="mt-12">
+    <div class="oc-container-wide">
+      <div class="oc-hero-tui" role="region" aria-label="Vista previa de catálogo en terminal">
+        <div class="oc-tui-wordmark-wrap">
+          <pre class="oc-tui-wordmark" aria-hidden="true">██  ██  █████    ████   ██████   ████   ██████   █████
+███ ██  ██  ██  ██  ██     ██   ██  ██  ██      ██    
+██████  █████   ██████    ██    ██████  █████    ████ 
+██ ███  ██  ██  ██  ██   ██     ██  ██  ██          ██
+██  ██  █████   ██  ██  ██████  ██  ██  ██████  █████ </pre>
+        </div>
+
+        <div class="oc-tui-prompt">
+          <div>
+            <span class="oc-tui-accent">nbazaes.app</span>
+            <span class="oc-tui-mute"> | </span>
+            <span>github.com/nbazaes</span>
+            <span class="oc-tui-mute"> · </span>
+            <span class="oc-tui-success">{allApps.length} apps</span>
+            <span class="oc-tui-mute"> · </span>
+            <span class="oc-tui-warning">{downloadableAssets.length} binarios</span>
+          </div>
+          <span class="oc-tui-mute" style="font-size: var(--text-caption-md);">
+            web[{countsByPlatform.web}] android[{countsByPlatform.android}] desktop[{countsByPlatform.desktop}] cli[{countsByPlatform.cli}]
+          </span>
+        </div>
+
+        <div class="mt-6 space-y-2" style="font-size: var(--text-caption-md);">
+          {releaseApps.map((entry) => {
+            const firstAsset = entry.data.release!.assets[0];
+            return (
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="flex flex-wrap items-baseline gap-2 min-w-0">
+                  <span class="oc-tui-success">[ok]</span>
+                  <a
+                    href={`/apps/${entry.id}`}
+                    style="color: var(--color-on-dark); text-decoration: none; font-weight: 500;"
+                  >
+                    {entry.data.name}
+                  </a>
+                  <span class="oc-tui-accent">{entry.data.release!.tag}</span>
+                  <span class="oc-tui-mute">{firstAsset.target}</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="oc-tui-mute num">{formatBytes(firstAsset.size)}</span>
+                  <a
+                    href={firstAsset.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: var(--color-on-dark);"
+                  >
+                    [↓ descargar]
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="oc-tui-hints">
+          <span><strong style="color: var(--color-on-dark);">/</strong> buscar   <strong style="color: var(--color-on-dark);">1-4</strong> filtrar plataforma   <strong style="color: var(--color-on-dark);">0</strong> ver todas</span>
+          <span>Los Ángeles, CL · open source &amp; self-hosted</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="catalogo" class="oc-section">
+    <div class="oc-container">
+      <div class="oc-section-label">
+        <h2>[+] Catálogo de aplicaciones</h2>
+        <span id="results-counter" class="num" style="font-size: var(--text-caption-md); color: var(--color-mute);" aria-live="polite">
+          {allApps.length}/{allApps.length}
+        </span>
+      </div>
+
+      <!-- Filter Tabs & Search -->
+      <div class="mt-6">
+        <div class="oc-tabs" role="group" aria-label="Filtrar por plataforma">
+          <button type="button" class="oc-tab" data-filter-platform="all" aria-pressed="true">
+            todas [{allApps.length}]
+          </button>
+          {platformOrder.map((key) => (
+            <button type="button" class="oc-tab" data-filter-platform={key} aria-pressed="false">
+              {PLATFORM_LABELS[key].toLowerCase()} [{countsByPlatform[key]}]
+            </button>
+          ))}
+        </div>
+
+        <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="flex-1">
+            <label for="app-search" class="visually-hidden">Buscar aplicaciones</label>
+            <input
+              id="app-search"
+              type="search"
+              class="oc-input"
+              placeholder="Buscar por nombre, tecnología o plataforma (pulsa /)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <button
+            type="button"
+            id="filter-releases-only"
+            class="oc-btn-secondary oc-btn-compact shrink-0"
+            aria-pressed="false"
+            style="height: 40px;"
+          >
+            <span data-release-check>[ ]</span>
+            <span>solo descargas</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- App Board Grid -->
+      <div id="apps-grid" class="oc-board-grid mt-6">
+        {allApps.map((entry) => (
+          <AppCard entry={entry} />
+        ))}
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="py-10 oc-rule-bottom" hidden>
+        <p style="color: var(--color-ink); font-weight: 700;">[-] Sin coincidencias</p>
+        <p class="mt-2" style="color: var(--color-body);">
+          Ninguna aplicación coincide con los filtros actuales.
+        </p>
+        <div class="mt-4">
+          <button type="button" id="reset-filters" class="oc-btn-primary oc-btn-compact">
+            Restablecer filtros
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Downloads Section (Flat on Cream Canvas) -->
+  <section id="descargas" class="oc-section">
+    <div class="oc-container">
+      <div class="oc-section-label">
+        <h2>[+] Descargas directas (GitHub Releases)</h2>
+        <span style="font-size: var(--text-caption-md); color: var(--color-mute);">
+          {downloadableAssets.length} paquetes
+        </span>
+      </div>
+
+      <p class="mt-4" style="color: var(--color-body);">
+        APKs de Android, instaladores nativos de escritorio y modelos ONNX alojados directamente en GitHub Releases.
+      </p>
+
+      <div class="oc-table-wrap mt-6">
+        <table class="oc-table">
+          <thead>
+            <tr>
+              <th>Aplicación</th>
+              <th>Tag</th>
+              <th>Paquete</th>
+              <th>Fecha</th>
+              <th>Peso</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {downloadableAssets.map((item) => (
+              <tr>
+                <td>
+                  <div class="flex items-center gap-2.5">
+                    <AppLogo
+                      name={item.appName}
+                      icon={item.appIcon}
+                      monogram={item.appMonogram}
+                      size="sm"
+                    />
+                    <a href={`/apps/${item.appId}`} style="font-weight: 500; text-decoration: none;">
+                      {item.appName}
+                    </a>
+                  </div>
+                </td>
+                <td class="num">
+                  <a href={item.releaseUrl} target="_blank" rel="noopener noreferrer" style="color: var(--color-mute);">
+                    {item.tag}
+                  </a>
+                </td>
+                <td>
+                  <div style="color: var(--color-ink);">{item.target}</div>
+                  <div style="color: var(--color-mute); font-size: 12px;">{item.name}</div>
+                </td>
+                <td class="num" style="white-space: nowrap; color: var(--color-mute);">
+                  {formatDate(item.publishedAt)}
+                </td>
+                <td class="num" style="white-space: nowrap; color: var(--color-ink);">
+                  {formatBytes(item.size)}
+                </td>
+                <td>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="oc-btn-secondary oc-btn-compact"
+                  >
+                    ↓ Bajar
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Install / Sync Snippet -->
+      <div class="mt-8">
+        <p style="font-size: var(--text-caption-md); color: var(--color-mute); margin-bottom: var(--space-sm);">
+          Sincronizar releases y fechas desde github.com/nbazaes:
+        </p>
+        <div class="oc-install-snippet">
+          <code>$ pnpm sync:github</code>
+          <button type="button" id="copy-sync-cmd" class="oc-btn-secondary oc-btn-compact">
+            copiar
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client-side filtering, shortcuts & copy snippet -->
+  <script>
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-app-card]'));
+    const platformButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-filter-platform]')
+    );
+    const releasesToggle = document.getElementById('filter-releases-only') as HTMLButtonElement | null;
+    const releaseCheckEl = releasesToggle?.querySelector('[data-release-check]');
+    const searchInput = document.getElementById('app-search') as HTMLInputElement | null;
+    const counterEl = document.getElementById('results-counter');
+    const emptyStateEl = document.getElementById('empty-state');
+    const resetBtn = document.getElementById('reset-filters');
+
+    const params = new URLSearchParams(window.location.search);
+    let activePlatform = params.get('plataforma') || 'all';
+    let onlyReleases = params.get('descarga') === '1';
+    let query = params.get('q') || '';
+
+    const platformShortcutMap: Record<string, string> = {
+      '0': 'all',
+      '1': 'web',
+      '2': 'android',
+      '3': 'desktop',
+      '4': 'cli',
+    };
+
+    const validPlatforms = new Set(['all', 'web', 'android', 'desktop', 'cli']);
+    if (!validPlatforms.has(activePlatform)) activePlatform = 'all';
+    if (searchInput && query) searchInput.value = query;
+
+    function syncUrl() {
+      const next = new URLSearchParams();
+      if (activePlatform !== 'all') next.set('plataforma', activePlatform);
+      if (onlyReleases) next.set('descarga', '1');
+      if (query.trim()) next.set('q', query.trim());
+      const qs = next.toString();
+      const target = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+      window.history.replaceState({}, '', target);
+    }
+
+    function applyFilters() {
+      const normalized = query.trim().toLowerCase();
+      let visibleCount = 0;
+
+      for (const card of cards) {
+        const cardPlatform = card.dataset.platform || '';
+        const cardHasRelease = card.dataset.hasRelease === 'true';
+        const cardSearch = card.dataset.search || '';
+
+        const matchPlatform = activePlatform === 'all' || cardPlatform === activePlatform;
+        const matchRelease = !onlyReleases || cardHasRelease;
+        const matchQuery = !normalized || cardSearch.includes(normalized);
+        const visible = matchPlatform && matchRelease && matchQuery;
+
+        card.hidden = !visible;
+        if (visible) visibleCount++;
+      }
+
+      for (const btn of platformButtons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.filterPlatform === activePlatform));
+      }
+
+      if (releasesToggle) {
+        releasesToggle.setAttribute('aria-pressed', String(onlyReleases));
+      }
+      if (releaseCheckEl) {
+        releaseCheckEl.textContent = onlyReleases ? '[x]' : '[ ]';
+      }
+      if (counterEl) {
+        counterEl.textContent = `${visibleCount}/${cards.length}`;
+      }
+      if (emptyStateEl) {
+        emptyStateEl.hidden = visibleCount > 0;
+      }
+
+      syncUrl();
+    }
+
+    for (const btn of platformButtons) {
+      btn.addEventListener('click', () => {
+        activePlatform = btn.dataset.filterPlatform || 'all';
+        applyFilters();
+      });
+    }
+
+    releasesToggle?.addEventListener('click', () => {
+      onlyReleases = !onlyReleases;
+      applyFilters();
+    });
+
+    searchInput?.addEventListener('input', (event) => {
+      query = (event.currentTarget as HTMLInputElement).value;
+      applyFilters();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      activePlatform = 'all';
+      onlyReleases = false;
+      query = '';
+      if (searchInput) searchInput.value = '';
+      applyFilters();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const target = document.activeElement;
+      const isTyping = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA';
+      if (isTyping) return;
+
+      if (event.key === '/') {
+        event.preventDefault();
+        searchInput?.focus();
+      } else if (platformShortcutMap[event.key]) {
+        activePlatform = platformShortcutMap[event.key];
+        applyFilters();
+      }
+    });
+
+    applyFilters();
+
+    const copyBtn = document.getElementById('copy-sync-cmd');
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('pnpm sync:github');
+        copyBtn.textContent = '[copiado]';
+        setTimeout(() => {
+          copyBtn.textContent = 'copiar';
+        }, 1600);
+      } catch {
+        // Clipboard unavailable
+      }
+    });
+  </script>
+</BaseLayout>

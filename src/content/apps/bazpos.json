@@ -1,0 +1,28 @@
+{
+  "name": "BazPOS",
+  "icon": "/icons/bazpos.svg",
+  "tagline": "Sistema de punto de venta y gestión comercial autoalojable con roles de usuario.",
+  "description": "Centraliza ventas, inventario por ubicación, proveedores, facturas, devoluciones, cierres de caja y constructor de reportes personalizados. Backend en Django REST Framework con JWT y SPA en React 19 desplegados con Docker Compose.",
+  "platform": "web",
+  "platforms": ["web"],
+  "category": "Gestión comercial",
+  "status": "produccion",
+  "featured": false,
+  "repo": "nbazaes/django-bazpos",
+  "repoUrl": "https://github.com/nbazaes/django-bazpos",
+  "stack": [
+    "Django 6",
+    "Django REST Framework",
+    "React 19",
+    "Vite 8",
+    "MariaDB 12",
+    "Docker Compose"
+  ],
+  "highlights": [
+    "Módulos separados para gerencia (proveedores, facturas, impuestos) y ventas (POS, stock, devoluciones).",
+    "Cierre de caja diario con desglose por medio de pago, historial y constructor de reportes con exportación CSV.",
+    "Chat interno entre usuarios activos y despliegue reproducible con MariaDB, Gunicorn y nginx."
+  ],
+  "installNotes": "Despliegue local o en servidor propio con Docker Compose y comandos de seed incluidos.",
+  "updatedAt": "2026-11-19T17:53:44Z"
+}

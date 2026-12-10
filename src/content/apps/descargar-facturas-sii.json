@@ -1,0 +1,25 @@
+{
+  "name": "Descargador Facturas SII",
+  "monogram": "SII",
+  "tagline": "Script en Python para descarga masiva y reanudable de facturas PDF recibidas del SII Chile.",
+  "description": "Automatiza la obtención de facturas electrónicas recibidas desde el portal del Servicio de Impuestos Internos a partir de una lista de folios, renombrando cada PDF y guardando el progreso para reanudar sin repetir descargas.",
+  "platform": "cli",
+  "platforms": ["cli", "linux", "windows"],
+  "category": "Automatización",
+  "status": "produccion",
+  "featured": false,
+  "repo": "nbazaes/descargar-facturas-sii",
+  "repoUrl": "https://github.com/nbazaes/descargar-facturas-sii",
+  "stack": [
+    "Python 3.10+",
+    "Selenium",
+    "Chrome WebDriver"
+  ],
+  "highlights": [
+    "Descarga automática de PDFs por folio y renombrado estandarizado como factura_<folio>.pdf.",
+    "Persistencia de avance en progreso.json para retomar la ejecución si ocurre una interrupción.",
+    "Reintento con flujo alternativo de descarga cuando el enlace CGI directo falla."
+  ],
+  "installNotes": "Instala las dependencias con pip install -r requirements.txt y ejecuta python descargar_facturas_sii.py con Google Chrome instalado.",
+  "updatedAt": "2026-04-23T13:01:17Z"
+}

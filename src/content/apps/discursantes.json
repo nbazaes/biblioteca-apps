@@ -1,0 +1,27 @@
+{
+  "name": "Discursantes",
+  "icon": "/icons/discursantes.svg",
+  "tagline": "Agenda web para programar discursantes dominicales, temas e historial comunitario.",
+  "description": "Reemplaza planillas y anotaciones en papel por una plataforma compartida para asignar fechas, temas y oradores en una congregación local, con historial y sugerencias según tiempo transcurrido desde la última presentación.",
+  "platform": "web",
+  "platforms": ["web"],
+  "category": "Comunidad",
+  "status": "produccion",
+  "featured": false,
+  "repo": "nbazaes/discursantes_react",
+  "repoUrl": "https://github.com/nbazaes/discursantes_react",
+  "stack": [
+    "React",
+    "Node.js",
+    "Express",
+    "MariaDB / MySQL",
+    "Docker Compose"
+  ],
+  "highlights": [
+    "Registro y asignación de discursantes por domingo con fechas, temas y control de duplicados.",
+    "Historial completo y sugerencias automáticas basadas en el tiempo desde el último discurso.",
+    "Empaquetado en contenedor único con MySQL 8 listo para levantar con Docker Compose."
+  ],
+  "installNotes": "Despliega el stack completo (frontend, backend y MySQL 8) mediante Docker Compose.",
+  "updatedAt": "2026-09-04T23:49:11Z"
+}

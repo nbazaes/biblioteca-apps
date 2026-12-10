@@ -1,0 +1,42 @@
+{
+  "name": "AllerScan AI",
+  "monogram": "AS",
+  "tagline": "Escáner inteligente de ingredientes y alérgenos ocultos basado en normativa MINSAL Chile.",
+  "description": "Configura tu perfil sobre los 14 alérgenos obligatorios del MINSAL, fotografía la etiqueta de un envase y recibe un semáforo sanitario (Apto, Precaución por trazas o No apto) combinando OCR local y un modelo BETO ONNX.",
+  "platform": "android",
+  "platforms": ["android", "web"],
+  "category": "IA aplicada",
+  "status": "beta",
+  "featured": false,
+  "repo": "nbazaes/alert-alergenos",
+  "repoUrl": "https://github.com/nbazaes/alert-alergenos",
+  "stack": [
+    "Kotlin",
+    "Python",
+    "PaddleOCR ONNX",
+    "BETO ONNX",
+    "OpenCV",
+    "Gemini Flash"
+  ],
+  "highlights": [
+    "Guardrail sanitario con OpenCV que bloquea fotos borrosas o ilegibles antes de inferir.",
+    "Cascada híbrida: PaddleOCR + BETO v2 ONNX local (28 clases MINSAL) con fallback a Gemini Flash.",
+    "Cruce determinista con taxonomía MINSAL v1 para derivados químicos, trazas y negaciones."
+  ],
+  "installNotes": "El release v1.0.0 distribuye el modelo BETO v2 ONNX cuantizado para ejecución local sin depender de APIs externas.",
+  "updatedAt": "2026-12-03T04:46:25Z",
+  "release": {
+    "tag": "v1.0.0",
+    "name": "AllerScan AI v1.0.0 — Modelo BETO v2 ONNX (28 clases MINSAL)",
+    "publishedAt": "2026-12-02T19:11:07Z",
+    "url": "https://github.com/nbazaes/alert-alergenos/releases/tag/v1.0.0",
+    "assets": [
+      {
+        "name": "beto_allergens_onnx.zip",
+        "url": "https://github.com/nbazaes/alert-alergenos/releases/download/v1.0.0/beto_allergens_onnx.zip",
+        "size": 407848674,
+        "target": "Modelo ONNX (.zip)"
+      }
+    ]
+  }
+}

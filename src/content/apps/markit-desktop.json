@@ -1,0 +1,59 @@
+{
+  "name": "MarkIt-Desktop",
+  "icon": "/icons/markit-desktop.png",
+  "tagline": "Interfaz de escritorio multiplataforma para convertir documentos a Markdown con MarkItDown.",
+  "description": "Convierte archivos PDF, Word, Excel, PowerPoint, HTML, imágenes, audio y EPUB a Markdown limpio sin usar la terminal. Incluye arrastrar y soltar, conversión por lotes y vista previa en vivo.",
+  "platform": "desktop",
+  "platforms": ["linux", "macos", "windows"],
+  "category": "Utilidades",
+  "status": "alpha",
+  "featured": true,
+  "repo": "nbazaes/markit-desktop",
+  "repoUrl": "https://github.com/nbazaes/markit-desktop",
+  "stack": [
+    "Tauri",
+    "Rust",
+    "Svelte",
+    "Python",
+    "MarkItDown"
+  ],
+  "highlights": [
+    "Arrastra archivos o carpetas completas para convertir por lotes con un clic.",
+    "Vista previa renderizada en HTML y vista raw de Markdown con copia directa al portapapeles.",
+    "Instaladores nativos para Linux (.deb y .rpm), Windows (.exe) y macOS (.dmg)."
+  ],
+  "installNotes": "Descarga el instalador correspondiente a tu sistema operativo desde el último release de GitHub.",
+  "updatedAt": "2026-05-26T17:32:53Z",
+  "release": {
+    "tag": "v0.2.1-alpha",
+    "name": "MarkIt-Desktop v0.2.1-alpha",
+    "publishedAt": "2026-05-26T17:34:13Z",
+    "url": "https://github.com/nbazaes/markit-desktop/releases/tag/v0.2.1-alpha",
+    "assets": [
+      {
+        "name": "MarkIt-Desktop_0.2.1-alpha_amd64.deb",
+        "url": "https://github.com/nbazaes/markit-desktop/releases/download/v0.2.1-alpha/MarkIt-Desktop_0.2.1-alpha_amd64.deb",
+        "size": 97402756,
+        "target": "Linux Debian/Ubuntu (.deb)"
+      },
+      {
+        "name": "MarkIt-Desktop-0.2.1-alpha-1.x86_64.rpm",
+        "url": "https://github.com/nbazaes/markit-desktop/releases/download/v0.2.1-alpha/MarkIt-Desktop-0.2.1-alpha-1.x86_64.rpm",
+        "size": 97406848,
+        "target": "Linux Fedora/RHEL (.rpm)"
+      },
+      {
+        "name": "MarkIt-Desktop_0.2.1-alpha_x64-setup.exe",
+        "url": "https://github.com/nbazaes/markit-desktop/releases/download/v0.2.1-alpha/MarkIt-Desktop_0.2.1-alpha_x64-setup.exe",
+        "size": 76208317,
+        "target": "Windows x64 (.exe)"
+      },
+      {
+        "name": "MarkIt-Desktop_0.2.1-alpha_aarch64.dmg",
+        "url": "https://github.com/nbazaes/markit-desktop/releases/download/v0.2.1-alpha/MarkIt-Desktop_0.2.1-alpha_aarch64.dmg",
+        "size": 74580432,
+        "target": "macOS Apple Silicon (.dmg)"
+      }
+    ]
+  }
+}

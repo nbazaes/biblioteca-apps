@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+
+  /* Dark Purple OpenCode Palette — nbazaes.app */
+  --color-primary: #b98aff;
+  --color-on-primary: #110e17;
+  --color-ink: #f7f4fc;
+  --color-ink-deep: #9f67f6;
+  --color-charcoal: #2e2642;
+  --color-body: #cdc6dc;
+  --color-mute: #9a8fb3;
+  --color-stone: #766b91;
+  --color-ash: #5a5073;
+  --color-canvas: #110e17;
+  --color-surface-soft: #181422;
+  --color-surface-card: #1e192b;
+  --color-surface-elevated: #29223a;
+  --color-surface-dark: #191424;
+  --color-surface-dark-elevated: #261f38;
+  --color-hairline: rgba(214, 196, 255, 0.14);
+  --color-hairline-strong: rgba(214, 196, 255, 0.34);
+  --color-on-dark: #f7f4fc;
+  --color-on-dark-mute: #9a8fb3;
+
+  /* Semantic (in-TUI syntax highlight ramp) */
+  --color-accent: #c084fc;
+  --color-accent-hover: #a855f7;
+  --color-accent-active: #9333ea;
+  --color-warning: #fbbf24;
+  --color-warning-hover: #d97706;
+  --color-warning-active: #b45309;
+  --color-danger: #f87171;
+  --color-danger-hover: #ef4444;
+  --color-danger-active: #dc2626;
+  --color-success: #4ade80;
+
+  /* Typography — 100% monospaced */
+  --font-mono: "Berkeley Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --text-display-xl: 38px;
+  --text-heading-md: 16px;
+  --text-body-md: 16px;
+  --text-button-md: 16px;
+  --text-caption-md: 14px;
+
+  /* Radii */
+  --rounded-none: 0px;
+  --rounded-sm: 4px;
+  --rounded-full: 9999px;
+
+  /* Spacing */
+  --space-xxs: 1px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+  --space-section: 96px;
+
+  /* Layout */
+  --container: 1080px;
+  --container-wide: 1120px;
+  --gutter: 24px;
+}
+
+@media (max-width: 850px) {
+  :root {
+    --space-section: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --text-display-xl: 28px;
+    --space-section: 48px;
+    --gutter: 16px;
+  }
+}

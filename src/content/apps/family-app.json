@@ -1,0 +1,42 @@
+{
+  "name": "FamilyApp",
+  "icon": "/icons/family-app.svg",
+  "tagline": "Organizador familiar offline-first y autoalojable con sincronización en tiempo real.",
+  "description": "Alternativa ligera y privada a FamilyWall para listas de compras compartidas, tareas familiares, calendarios y gastos. El cliente Android guarda los datos localmente y sincroniza contra tu propio backend FastAPI en LAN o Tailscale.",
+  "platform": "android",
+  "platforms": ["android"],
+  "category": "Hogar",
+  "status": "beta",
+  "featured": true,
+  "repo": "nbazaes/family-app",
+  "repoUrl": "https://github.com/nbazaes/family-app",
+  "license": "MIT",
+  "stack": [
+    "Kotlin",
+    "Jetpack Compose",
+    "FastAPI",
+    "Offline-First",
+    "Material 3"
+  ],
+  "highlights": [
+    "Listas de compras compartidas por categoría con tachado optimista y sincronización inmediata.",
+    "Gestión de tareas familiares asignadas por integrante con fechas de vencimiento.",
+    "Funciona sin conexión y sincroniza con tu servidor propio vía red local o Tailscale."
+  ],
+  "installNotes": "Descarga el archivo APK en tu teléfono Android, permite instalar desde fuentes desconocidas y configura la URL de tu servidor FastAPI.",
+  "updatedAt": "2026-10-13T02:47:57Z",
+  "release": {
+    "tag": "v0.3.4",
+    "name": "FamilyApp v0.3.4 — Diagnóstico de Conexión, Presets y Código Familiar Flexible",
+    "publishedAt": "2026-10-13T02:51:32Z",
+    "url": "https://github.com/nbazaes/family-app/releases/tag/v0.3.4",
+    "assets": [
+      {
+        "name": "FamilyApp-v0.3.4.apk",
+        "url": "https://github.com/nbazaes/family-app/releases/download/v0.3.4/FamilyApp-v0.3.4.apk",
+        "size": 12512975,
+        "target": "Android (.apk)"
+      }
+    ]
+  }
+}

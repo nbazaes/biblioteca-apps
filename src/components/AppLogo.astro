@@ -1,0 +1,45 @@
+---
+interface Props {
+  name: string;
+  icon?: string;
+  monogram?: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { name, icon, monogram, size = 'md' } = Astro.props;
+const fallback =
+  monogram ||
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+---
+
+{size === 'sm' ? (
+  <span
+    class="inline-grid place-items-center shrink-0 overflow-hidden"
+    style="width: 22px; height: 22px; border-radius: var(--rounded-sm); border: 1px solid var(--color-hairline); background: var(--color-surface-soft); padding: 2px;"
+  >
+    {icon ? (
+      <img src={icon} alt={`Logo de ${name}`} width="18" height="18" loading="lazy" class="w-full h-full object-contain" />
+    ) : (
+      <span style="font-size: 9px; font-weight: 700; color: var(--color-ink); line-height: 1;">{fallback}</span>
+    )}
+  </span>
+) : (
+  <div class:list={['oc-app-icon', size === 'lg' && 'oc-app-icon--lg']}>
+    {icon ? (
+      <img
+        src={icon}
+        alt={`Logo de ${name}`}
+        width={size === 'lg' ? 40 : 28}
+        height={size === 'lg' ? 40 : 28}
+        loading="lazy"
+      />
+    ) : (
+      <span class="oc-app-monogram" aria-hidden="true">{fallback}</span>
+    )}
+  </div>
+)}

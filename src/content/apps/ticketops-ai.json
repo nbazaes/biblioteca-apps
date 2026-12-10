@@ -1,0 +1,28 @@
+{
+  "name": "TicketOps AI",
+  "monogram": "TO",
+  "tagline": "Clasificador automático de tickets técnicos de TI con Ollama y LM Studio locales.",
+  "description": "Transforma reportes desordenados de usuarios en JSON estricto con categoría técnica, nivel de severidad, resumen ejecutivo y acción inmediata recomendada. Todo configurable desde la interfaz sin editar archivos de entorno.",
+  "platform": "web",
+  "platforms": ["web"],
+  "category": "IA aplicada",
+  "status": "beta",
+  "featured": false,
+  "repo": "nbazaes/ticketops-ai",
+  "repoUrl": "https://github.com/nbazaes/ticketops-ai",
+  "stack": [
+    "Astro",
+    "Tailwind CSS",
+    "FastAPI",
+    "PostgreSQL",
+    "Ollama",
+    "LM Studio"
+  ],
+  "highlights": [
+    "Triaje automático en cuatro categorías (Base de Datos, Redes, Software y Hardware) con severidad.",
+    "Selector rápido integrado en la interfaz para alternar servidores y modelos de Ollama o LM Studio.",
+    "Inicio en un solo comando (./start.sh) con PostgreSQL, FastAPI y frontend en Astro."
+  ],
+  "installNotes": "Clona el repositorio y ejecuta ./start.sh para levantar PostgreSQL, FastAPI y Astro localmente.",
+  "updatedAt": "2026-09-10T23:27:01Z"
+}

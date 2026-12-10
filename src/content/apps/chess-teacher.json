@@ -1,0 +1,28 @@
+{
+  "name": "Chess Teacher",
+  "monogram": "CT",
+  "tagline": "Entrenador de ajedrez nativo para Android con motor Stockfish local y análisis offline.",
+  "description": "Aplicación nativa en Kotlin y Jetpack Compose orientada a la revisión offline de partidas. Incluye tablero interactivo, importación de PGN, exploración de variantes y análisis MultiPV mediante un puente JNI a Stockfish con redes NNUE embebidas.",
+  "platform": "android",
+  "platforms": ["android"],
+  "category": "Aprendizaje",
+  "status": "en-desarrollo",
+  "featured": false,
+  "repo": "nbazaes/chess-teacher",
+  "repoUrl": "https://github.com/nbazaes/chess-teacher",
+  "license": "GPL-3.0+",
+  "stack": [
+    "Kotlin",
+    "Jetpack Compose",
+    "C++ / JNI",
+    "Stockfish NNUE",
+    "CMake"
+  ],
+  "highlights": [
+    "Análisis MultiPV completamente offline en el dispositivo sin permiso de Internet ni APIs externas.",
+    "Importación de partidas en formato PGN con árbol de revisión y exploración de ramas.",
+    "Arquitectura modular en Kotlin (chess-domain, app, engine-native) con verificación SHA-256 de redes NNUE."
+  ],
+  "installNotes": "En desarrollo activo: compila localmente con Gradle, Android SDK 35 y NDK 27 ejecutando prepare_networks.py.",
+  "updatedAt": "2026-11-15T04:25:27Z"
+}

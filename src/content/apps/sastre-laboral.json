@@ -1,0 +1,29 @@
+{
+  "name": "Sastre laboral",
+  "icon": "/icons/sastre-laboral.svg",
+  "tagline": "CVs a medida optimizados para filtros ATS sin inventar experiencia.",
+  "description": "Aplicación web bilingüe (español e inglés) que unifica tus currículums en un Perfil Maestro, extrae ofertas desde portales chilenos y genera versiones ATS en PDF y Word (.docx) listas para postular.",
+  "platform": "web",
+  "platforms": ["web"],
+  "category": "Productividad",
+  "status": "produccion",
+  "featured": true,
+  "repo": "nbazaes/cv-tailor",
+  "repoUrl": "https://github.com/nbazaes/cv-tailor",
+  "liveUrl": "https://sastre.bazaes.cl",
+  "stack": [
+    "Astro 6 SSR",
+    "Cloudflare Workers",
+    "Google Gemini",
+    "Clerk",
+    "Supabase",
+    "Cloudflare R2"
+  ],
+  "highlights": [
+    "Perfil Maestro unificado desde PDF, DOCX, ODT o TXT almacenados de forma privada en R2.",
+    "Extractor SSRF-safe adaptado a portales chilenos como Get on Board, Chiletrabajos, BNE, Buk y AIRA.",
+    "Confección ATS sin alucinaciones con modo estricto de 1 página y exportación directa a PDF y .docx."
+  ],
+  "installNotes": "Disponible directamente en la web en sastre.bazaes.cl sin instalación local.",
+  "updatedAt": "2026-12-07T18:52:47Z"
+}
